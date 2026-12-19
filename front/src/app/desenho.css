@@ -1,0 +1,73 @@
+svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.carroceria {
+  fill: none;
+  stroke: var(--borracha);
+  stroke-width: 2.5;
+}
+
+.borracha {
+  stroke: var(--borracha);
+  stroke-width: 4;
+}
+
+.bom .borracha {
+  fill: var(--bom);
+}
+
+.atencao .borracha {
+  fill: var(--atencao);
+}
+
+.trocar .borracha {
+  fill: var(--vencido);
+}
+
+.aro {
+  fill: #fff;
+  stroke: var(--borracha);
+  stroke-width: 4;
+}
+
+.sulcos {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.alvo {
+  fill: none;
+  stroke: var(--borracha);
+  stroke-width: 4;
+  stroke-dasharray: 9 5;
+}
+
+.com-destaque .pneu:not(.destacado) {
+  opacity: 0.25;
+}
+
+text {
+  fill: var(--borracha);
+}
+
+.posicao {
+  font-size: 13px;
+}
+
+.mm {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.estado {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.trocar text {
+  fill: var(--vencido);
+}

@@ -1,0 +1,58 @@
+<svg viewBox="0 0 300 310">
+  @for (faixa of faixas(); track faixa.ponto) {
+    <g
+      class="faixa"
+      role="slider"
+      tabindex="0"
+      [class.medido]="faixa.medido"
+      [class.vencida]="faixa.vencida"
+      [attr.aria-label]="'Sulco ' + faixa.nome + ', em milímetros'"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="maximo"
+      [attr.aria-valuenow]="faixa.mm"
+      [attr.aria-valuetext]="faixa.medido ? faixa.texto + ' milímetros' : 'não medido'"
+      (pointerdown)="pegar($event, faixa.ponto, faixa.mm)"
+      (pointermove)="arrastar($event)"
+      (pointerup)="soltar()"
+      (pointercancel)="soltar()"
+      (keydown)="tecla($event, faixa.ponto, faixa.mm)"
+    >
+      <rect class="area" [attr.x]="faixa.x" y="0" width="100" height="310" />
+      <path class="borracha" [attr.d]="faixa.borracha" />
+      <path class="trilho" [attr.d]="'M' + faixa.centro + ' 10V' + fundo" />
+      <circle class="marcador" [attr.cx]="faixa.centro" [attr.cy]="faixa.topo" r="22" />
+      <path
+        class="setas"
+        [attr.d]="
+          'M' + (faixa.centro - 8) + ' ' + (faixa.topo - 4) + 'l8 -9l8 9 M' +
+          (faixa.centro - 8) + ' ' + (faixa.topo + 4) + 'l8 9l8 -9'
+        "
+      />
+      <text class="nome" [attr.x]="faixa.centro" y="303">{{ faixa.nome }}</text>
+    </g>
+  }
+
+  <!-- Marca do limite da lei -->
+  <g class="lei" aria-hidden="true">
+    <path class="limite-base" [attr.d]="'M0 ' + limite + 'H300'" />
+    <path class="limite" [attr.d]="'M0 ' + limite + 'H300'" />
+    <text x="150" [attr.y]="fundo + 20">linha amarela: {{ textoLimite }} mm, limite da lei</text>
+  </g>
+</svg>
+
+<div class="valores">
+  @for (faixa of faixas(); track faixa.ponto) {
+    <div [class.vencida]="faixa.vencida">
+      <span>{{ faixa.nome }}</span>
+      <output>{{ faixa.texto }}</output>
+      <div class="ajuste">
+        <button type="button" [attr.aria-label]="'Diminuir ' + faixa.nome" (click)="marcar(faixa.ponto, faixa.mm - 0.1)">
+          −
+        </button>
+        <button type="button" [attr.aria-label]="'Aumentar ' + faixa.nome" (click)="marcar(faixa.ponto, faixa.mm + 0.1)">
+          +
+        </button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,18 @@
+<svg viewBox="0 0 320 184" role="img" [attr.aria-label]="descricao()">
+  <!-- Contorno do pneu novo -->
+  <path class="novo" [attr.d]="'M20 ' + novo + 'H260'" />
+
+  @for (faixa of faixas(); track faixa.nome) {
+    <path class="borracha" [class.vencida]="faixa.vencida" [attr.d]="faixa.borracha" />
+    <text [class.vencida]="faixa.vencida" text-anchor="middle">
+      <tspan class="mm" [attr.x]="faixa.centro" y="160">{{ faixa.texto }}</tspan>
+      <tspan class="nome" [attr.x]="faixa.centro" y="178">{{ faixa.nome }}</tspan>
+    </text>
+  }
+
+  <!-- Marca do limite da lei -->
+  <path class="limite-base" [attr.d]="'M12 ' + limite + 'H268'" />
+  <path class="limite" [attr.d]="'M12 ' + limite + 'H268'" />
+  <text class="rotulo" x="272" [attr.y]="limite">{{ textoLimite }} mm</text>
+  <text class="rotulo" x="272" [attr.y]="limite + 13">lei</text>
+</svg>

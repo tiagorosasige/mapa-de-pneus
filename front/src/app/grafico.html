@@ -1,0 +1,36 @@
+@if (desenho(); as d) {
+  <svg viewBox="0 0 320 176" role="img" aria-label="Gráfico do sulco caindo até o limite da lei">
+    @for (linha of grade; track linha.mm) {
+      <path class="grade" [attr.d]="'M30 ' + linha.y + 'H306'" />
+      <text class="eixo" x="24" [attr.y]="linha.y + 4" text-anchor="end">{{ linha.mm }}</text>
+    }
+    <text class="eixo" x="24" y="10" text-anchor="end">mm</text>
+
+    <path class="limite-base" [attr.d]="'M30 ' + limite + 'H306'" />
+    <path class="limite" [attr.d]="'M30 ' + limite + 'H306'" />
+    <text class="eixo" x="34" [attr.y]="limite + 14">{{ textoLimite }} mm, limite da lei</text>
+
+    <polyline class="medido" [attr.points]="d.linha" />
+    <path class="projecao" [attr.d]="d.projecao" />
+
+    @for (ponto of d.pontos; track $index) {
+      <g>
+        <title>{{ emData(ponto.data) }}, {{ emKm(ponto.km) }} km: {{ emMm(ponto.sulco) }} mm</title>
+        <circle class="alvo" [attr.cx]="ponto.x" [attr.cy]="ponto.y" r="12" />
+        <circle [class]="ponto.previsto ? 'previsto' : 'ponto'" [attr.cx]="ponto.x" [attr.cy]="ponto.y" r="5" />
+        @if (!ponto.previsto) {
+          <text class="valor" [attr.x]="ponto.x" [attr.y]="ponto.y - 10" text-anchor="middle">
+            {{ emMm(ponto.sulco) }}
+          </text>
+        }
+      </g>
+    }
+
+    @for (rotulo of d.rotulos; track $index) {
+      <text class="eixo" [attr.x]="rotulo.x" y="160" [attr.text-anchor]="$first ? 'start' : 'end'">
+        {{ emKm(rotulo.km) }} km
+      </text>
+    }
+  </svg>
+
+}

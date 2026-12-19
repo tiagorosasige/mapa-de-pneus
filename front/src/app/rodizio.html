@@ -1,0 +1,24 @@
+<p>Para pneus iguais e sem sentido de rotação. Se o manual do carro disser outra coisa, siga o manual.</p>
+
+<ul class="tracoes">
+  @for (tracao of tracoes; track tracao.nome) {
+    <li>
+      <h3>{{ tracao.nome }}</h3>
+      <svg viewBox="0 0 200 260" aria-hidden="true">
+        <text x="100" y="14">frente</text>
+        @for (roda of rodas; track $index) {
+          <rect [attr.x]="roda[0] - 16" [attr.y]="roda[1] - 28" width="32" height="56" rx="8" />
+        }
+        @for (seta of tracao.setas; track seta.texto) {
+          <path class="linha" [attr.d]="seta.linha" />
+          <path class="ponta" [attr.d]="seta.ponta" />
+        }
+      </svg>
+      <ul class="passos">
+        @for (seta of tracao.setas; track seta.texto) {
+          <li>{{ seta.texto }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ul>

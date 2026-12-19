@@ -1,0 +1,150 @@
+:host {
+  display: block;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: 0.75rem;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 0.25rem 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  border: 2px solid var(--borracha);
+  border-radius: 4px;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+nav button {
+  padding: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+small {
+  display: block;
+}
+
+button {
+  min-height: 48px;
+  color: var(--borracha);
+  background: #fff;
+  border: 2px solid var(--borracha);
+  border-radius: 4px;
+}
+
+button:disabled {
+  opacity: 0.35;
+}
+
+nav .atual {
+  color: #fff;
+  background: var(--borracha);
+}
+
+.principal {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 1rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--borracha);
+}
+
+.secundario {
+  width: 100%;
+  margin-top: 0.25rem;
+  text-decoration: underline;
+  border: 0;
+}
+
+.titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.selo {
+  padding: 0.25rem 0.75rem;
+  font-weight: 800;
+  border: 2px solid var(--borracha);
+  border-radius: 4px;
+}
+
+.selo.atencao {
+  background: var(--atencao);
+}
+
+.selo.trocar {
+  color: #fff;
+  background: var(--vencido);
+  border-color: var(--vencido);
+}
+
+.erro {
+  font-weight: 800;
+}
+
+.escolhido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.escolhido button {
+  margin-left: auto;
+  border: 0;
+  text-decoration: underline;
+}
+
+.achado {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  text-align: left;
+}
+
+.achado small {
+  display: inline;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+li span strong {
+  display: block;
+}

@@ -1,0 +1,51 @@
+<h1>Retorno</h1>
+
+@if (carregando()) {
+  <p role="status">Carregando...</p>
+} @else if (falhou()) {
+  <p role="alert">Não deu para buscar a lista. Recarregue a página.</p>
+}
+
+<ol class="tempo">
+  @for (periodo of periodos(); track periodo.titulo) {
+    <li>
+      <h2>{{ periodo.titulo }} <small>{{ periodo.quando }}</small></h2>
+
+      <ul>
+        @for (linha of periodo.linhas; track linha.item.placa) {
+          <li class="cartao" [class.avisado]="linha.avisado" [class.vencido]="linha.item.vencidos > 0">
+            <div class="topo-do-cartao">
+              <strong class="placa">{{ linha.item.placa }}</strong>
+              <span>{{ linha.item.cliente }}</span>
+            </div>
+            <p class="pneus">
+              <strong>{{ quantos(linha.item.pneus) }}</strong> {{ linha.item.medida }}
+              @if (linha.item.incluiEstepe) {
+                (com o estepe)
+              }
+            </p>
+            <p class="situacao">
+              @if (linha.item.vencidos > 0) {
+                TROCAR: {{ linha.item.vencidos }} no limite
+              } @else {
+                Previsto para {{ emData(linha.item.data!) }}
+              }
+            </p>
+            <div class="acoes">
+              <a [href]="linha.link" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+              <label>
+                <input type="checkbox" [checked]="linha.avisado" (change)="marcar(linha.item.placa, $event)" />
+                Avisado
+              </label>
+            </div>
+            @if (falhaAoSalvar() === linha.item.placa) {
+              <p role="alert">Não salvou. Tente de novo.</p>
+            }
+          </li>
+        } @empty {
+          <li>Ninguém neste período.</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  padding-top: 1.25rem;
+}
+
+.abertura {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.medir {
+  padding: 1rem 2rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--borracha);
+  border-radius: 4px;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}

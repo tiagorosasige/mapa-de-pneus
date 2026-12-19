@@ -16,3 +16,50 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Topo do Mapa de Pneus. A classe vence a regra "header" do style.css. */
+header.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px !important;
+  padding: 12px 1rem 0 !important;
+  background: #16181a !important;
+}
+
+/* Faixa quadriculada: um desenho SVG repetido, sem degradê. */
+header.topo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  border-bottom: 2px solid #fff;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath fill='%2316181a' d='M0 0h5v5H0zM5 5h5v5H5z'/%3E%3C/svg%3E") repeat-x;
+  box-sizing: content-box;
+}
+
+header.topo nav {
+  display: flex;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+header.topo nav a {
+  flex: 1;
+  padding: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  text-align: center;
+  color: #fff;
+  border-radius: 4px;
+}
+
+header.topo nav a[aria-current="page"] {
+  color: #16181a;
+  background: #fff;
+  text-decoration: none;
+}

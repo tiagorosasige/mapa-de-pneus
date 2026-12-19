@@ -1,0 +1,19 @@
+@if (casos().length) {
+  <h2>Desgaste torto</h2>
+  <p><strong>É uma suspeita, para o mecânico conferir.</strong></p>
+
+  <ul>
+    @for (caso of casos(); track caso.suspeita) {
+      <li>
+        <svg viewBox="0 0 128 68" aria-hidden="true">
+          <path [attr.d]="caso.desenho" />
+        </svg>
+        <div>
+          <h3>{{ caso.titulo }}</h3>
+          <p>{{ caso.texto }}</p>
+          <p><strong>{{ caso.pneus }}</strong></p>
+        </div>
+      </li>
+    }
+  </ul>
+}

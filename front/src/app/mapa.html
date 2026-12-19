@@ -1,0 +1,58 @@
+<button type="button" class="voltar" (click)="voltar.emit()">← Carros</button>
+
+<header [class]="geral()">
+  <h1 #titulo tabindex="-1">{{ carro().placa }}</h1>
+  <p>{{ carro().cliente }} · {{ carro().medida }}</p>
+  <strong class="selo">{{ nomeEstado[geral()] }}</strong>
+  <a class="principal" [href]="'/Medir?placa=' + carro().placa">Medir de novo</a>
+</header>
+
+<div class="mapa">
+  <app-desenho [carro]="carro()" [destacado]="destacado()" (apontar)="mouse.set($event)" />
+
+  <ul>
+    @for (pneu of pneus(); track pneu.posicao) {
+      <li
+        tabindex="0"
+        [class]="pneu.estado"
+        [class.destacado]="destacado() === pneu.posicao"
+        (mouseenter)="mouse.set(pneu.posicao)"
+        (mouseleave)="mouse.set(null)"
+        (focus)="foco.set(pneu.posicao)"
+        (blur)="foco.set(null)"
+      >
+        <div class="titulo">
+          <h2>{{ pneu.nome }}</h2>
+          <strong class="selo">{{ nomeEstado[pneu.estado] }}</strong>
+        </div>
+        <app-frente [posicao]="pneu.posicao" [medidas]="pneu.medidas" />
+        @if (pneu.dot) {
+          <p>DOT {{ pneu.dot }}</p>
+        }
+
+        <h3>Previsão</h3>
+        @if (pneu.previsao.dataLimite; as data) {
+          <p class="data">{{ emData(data) }}</p>
+          <p>
+            Perto dos {{ emKm(pneu.previsao.kmLimite!) }} km. Cada milímetro dura
+            <strong>{{ emKm(pneu.previsao.kmPorMm!) }} km</strong>.
+          </p>
+        }
+        @if (pneu.previsao.situacao !== 'prevista') {
+          <p>{{ pneu.previsao.mensagem }}</p>
+        }
+        <app-grafico [previsao]="pneu.previsao" />
+      </li>
+    }
+  </ul>
+</div>
+
+<app-torto [carro]="carro()" />
+
+<details>
+  <summary>Rodízio sugerido</summary>
+  @if (geral() === 'trocar') {
+    <p class="aviso"><strong>Este carro tem pneu vencido:</strong> troque antes do rodízio.</p>
+  }
+  <app-rodizio />
+</details>

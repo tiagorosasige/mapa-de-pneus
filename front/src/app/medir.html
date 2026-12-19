@@ -1,0 +1,107 @@
+@if (passo() === -1) {
+  <h1>Qual é o carro?</h1>
+  <form (submit)="$event.preventDefault(); carroPronto() && ir(0)">
+    <label>
+      Placa
+      <input autocomplete="off" autocapitalize="characters" [value]="placa()" (input)="anotarPlaca($any($event.target).value)" />
+    </label>
+    @if (conhecido(); as carro) {
+      <p role="status">Já é cliente. Última visita com {{ emKm(carro.km) }} km.</p>
+    }
+    @if (cliente(); as escolhido) {
+      <p class="escolhido">
+        <strong>{{ escolhido.nome }}</strong>
+        <span>{{ escolhido.telefone || 'sem telefone no cadastro' }}</span>
+        <button type="button" (click)="cliente.set(null)">Trocar cliente</button>
+      </p>
+    } @else {
+      <label>
+        Cliente (procure no cadastro)
+        <input autocomplete="off" [value]="busca()" (input)="procurar($any($event.target).value)" />
+      </label>
+      @for (achado of achados(); track achado.id) {
+        <button type="button" class="achado" (click)="cliente.set(achado)">
+          {{ achado.nome }} <small>{{ achado.telefone }}</small>
+        </button>
+      } @empty {
+        @if (achados()) {
+          <p role="status">Ninguém com esse nome. Cadastre o cliente no ERP e procure de novo.</p>
+        }
+      }
+    }
+    @if (erro()) {
+      <p role="alert" class="erro">{{ erro() }}</p>
+    }
+    <label>
+      Medida do pneu
+      <input autocomplete="off" maxlength="20" placeholder="175/70 R14" [value]="medida()" (input)="medida.set($any($event.target).value)" />
+    </label>
+    <label>
+      Quilometragem
+      <input inputmode="numeric" autocomplete="off" [value]="km()" (input)="km.set(algarismos($event, 7))" />
+    </label>
+    @if (kmBaixo()) {
+      <p role="alert">Menor que a da última visita. Confira o painel.</p>
+    }
+    <button type="submit" class="principal" [disabled]="!carroPronto() || kmBaixo()">Medir os pneus</button>
+  </form>
+} @else {
+  <nav aria-label="Posições">
+    @for (pneu of resumo(); track pneu.posicao; let i = $index) {
+      <button type="button" [class.atual]="passo() === i" [attr.aria-current]="passo() === i ? 'step' : null" (click)="ir(i)">
+        {{ nomePosicao[pneu.posicao] }}
+        <small>{{ pneu.pronta ? '✓' : 'falta' }}</small>
+      </button>
+    }
+  </nav>
+
+  @if (atual(); as pneu) {
+    <div class="titulo">
+      <h1>{{ nomePosicao[pneu.posicao] }}</h1>
+      @if (pneu.estado) {
+        <strong [class]="'selo ' + pneu.estado">{{ nomeEstado[pneu.estado] }}</strong>
+      }
+    </div>
+    <p>Arraste ou toque nos três marcadores.</p>
+
+    <app-medidor [posicao]="pneu.posicao" [medidas]="pneu.medidas" (medir)="medir(pneu.posicao, $event)" />
+
+    <label>
+      DOT (4 números, se der para ler)
+      <input inputmode="numeric" autocomplete="off" [value]="pneu.dot" (input)="anotarDot(pneu.posicao, algarismos($event, 4))" />
+    </label>
+    <p aria-live="polite" [class.erro]="pneu.fabricacao.erro">{{ pneu.fabricacao.texto }}</p>
+
+    <button type="button" class="principal" [disabled]="!pneu.pronta" (click)="ir(passo() + 1)">
+      {{ passo() === posicoes.length - 1 ? 'Conferir' : 'Próximo' }}
+    </button>
+    <button type="button" class="secundario" (click)="ir(passo() - 1)">Voltar</button>
+  } @else {
+    <h1>Conferir</h1>
+    <p>{{ cliente()?.nome }} · {{ medida() }} · <strong>{{ emKm(+km()) }} km</strong></p>
+    <p>Depois de salva, a medição não muda. Confira a quilometragem.</p>
+
+    <ul>
+      @for (pneu of resumo(); track pneu.posicao; let i = $index) {
+        <li>
+          <button type="button" (click)="ir(i)">
+            <span><strong>{{ nomePosicao[pneu.posicao] }}</strong> {{ pneu.texto }}</span>
+            @if (pneu.estado) {
+              <strong [class]="'selo ' + pneu.estado">{{ nomeEstado[pneu.estado] }}</strong>
+            } @else {
+              <strong class="selo">FALTA</strong>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+
+    @if (erro()) {
+      <p role="alert" class="erro">{{ erro() }}</p>
+    }
+    <button type="button" class="principal" [disabled]="!tudoPronto() || salvando()" (click)="salvar()">
+      Salvar medição
+    </button>
+    <button type="button" class="secundario" (click)="ir(-1)">Corrigir os dados do carro</button>
+  }
+}

@@ -1,0 +1,71 @@
+article {
+  position: relative;
+  height: 100%;
+  padding: 1rem;
+  border: 2px solid var(--borracha);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+article.trocar {
+  border-color: var(--vencido);
+}
+
+article:hover,
+article:focus-within {
+  box-shadow: 0 0 0 3px var(--borracha);
+}
+
+header {
+  /* Anula a faixa cinza que o style.css do modelo pinta em todo header. */
+  background: none !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+p {
+  margin: 0;
+}
+
+.selo {
+  padding: 0.25rem 0.75rem;
+  font-weight: 800;
+  border: 2px solid var(--borracha);
+  border-radius: 4px;
+}
+
+.atencao .selo {
+  background: var(--atencao);
+}
+
+.trocar .selo {
+  color: #fff;
+  background: var(--vencido);
+  border-color: var(--vencido);
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  font-weight: 800;
+  color: var(--borracha);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}

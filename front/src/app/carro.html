@@ -1,0 +1,16 @@
+<article [class]="geral()">
+  <header>
+    <div>
+      <h2>{{ carro().placa }}</h2>
+      <p>{{ carro().cliente }}</p>
+    </div>
+    <strong class="selo">{{ nomeEstado[geral()] }}</strong>
+  </header>
+
+  <app-desenho [carro]="carro()" />
+
+  <!-- A área de toque do botão cobre o cartão inteiro. -->
+  <button type="button" [id]="'abrir-' + carro().placa" (click)="abrir.emit()">
+    Ver mapa
+  </button>
+</article>

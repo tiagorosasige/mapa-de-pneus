@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+.tracoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tracoes > li {
+  padding: 0.75rem;
+  border: 2px solid #c9cdd1;
+  border-radius: 6px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+text {
+  font-size: 12px;
+  text-anchor: middle;
+  fill: var(--borracha);
+}
+
+rect,
+.ponta {
+  fill: var(--borracha);
+}
+
+.linha {
+  fill: none;
+  stroke: var(--borracha);
+  stroke-width: 4;
+  stroke-dasharray: 10 6;
+  animation: andar 0.8s linear infinite;
+}
+
+@keyframes andar {
+  from {
+    stroke-dashoffset: 16;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Para quem pediu menos movimento, as setas ficam paradas: a ponta já mostra o sentido. */
+@media (prefers-reduced-motion: reduce) {
+  .linha {
+    animation: none;
+  }
+}
+
+/* A lista escrita fica só para leitor de tela: o desenho já mostra. */
+.passos {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

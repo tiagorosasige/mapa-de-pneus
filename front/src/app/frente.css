@@ -1,0 +1,49 @@
+svg {
+  display: block;
+  width: 100%;
+}
+
+.borracha {
+  fill: var(--borracha);
+}
+
+.borracha.vencida {
+  fill: var(--vencido);
+}
+
+.novo {
+  fill: none;
+  stroke: #8a8f94;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+
+.limite-base {
+  stroke: var(--borracha);
+  stroke-width: 5;
+}
+
+.limite {
+  stroke: var(--atencao);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 5;
+}
+
+text {
+  fill: var(--borracha);
+}
+
+text.vencida {
+  fill: var(--vencido);
+}
+
+.mm {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.nome,
+.rotulo {
+  font-size: 13px;
+  font-weight: 600;
+}

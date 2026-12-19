@@ -1,0 +1,59 @@
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.grade {
+  stroke: #e1e4e6;
+  stroke-width: 1;
+}
+
+.limite-base {
+  stroke: var(--borracha);
+  stroke-width: 4;
+}
+
+.limite {
+  stroke: var(--atencao);
+  stroke-width: 2;
+  stroke-dasharray: 10 5;
+}
+
+.medido,
+.projecao {
+  fill: none;
+  stroke: var(--borracha);
+  stroke-width: 2;
+}
+
+.projecao {
+  stroke-dasharray: 5 4;
+}
+
+.alvo {
+  fill: transparent;
+}
+
+.ponto {
+  fill: var(--borracha);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.previsto {
+  fill: #fff;
+  stroke: var(--borracha);
+  stroke-width: 2;
+}
+
+.eixo {
+  font-size: 11px;
+  fill: #555b61;
+}
+
+.valor {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--borracha);
+}

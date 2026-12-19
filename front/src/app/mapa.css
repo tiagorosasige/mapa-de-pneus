@@ -1,0 +1,137 @@
+:host {
+  display: block;
+}
+
+.voltar {
+  min-height: 44px;
+  padding: 0;
+  font-weight: 600;
+  color: var(--borracha);
+  background: none;
+  border: 0;
+}
+
+.principal {
+  margin-left: auto;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--borracha);
+  border-radius: 4px;
+}
+
+summary {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+header {
+  /* Anula a faixa cinza que o style.css do modelo pinta em todo header. */
+  background: none !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+p {
+  margin: 0;
+}
+
+.selo {
+  padding: 0.25rem 0.75rem;
+  font-weight: 800;
+  border: 2px solid var(--borracha);
+  border-radius: 4px;
+}
+
+.atencao .selo {
+  background: var(--atencao);
+}
+
+.trocar .selo {
+  color: #fff;
+  background: var(--vencido);
+  border-color: var(--vencido);
+}
+
+.mapa {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 2fr;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+app-desenho {
+  position: sticky;
+  top: 1rem;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.75rem;
+  border: 2px solid #c9cdd1;
+  border-radius: 6px;
+}
+
+li.destacado {
+  border-color: var(--borracha);
+  box-shadow: 0 0 0 3px var(--borracha);
+}
+
+.titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 0.75rem 0 0;
+  padding-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 800;
+  border-top: 1px solid #c9cdd1;
+}
+
+.data {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.aviso {
+  margin: 1.5rem 0 0;
+  color: var(--vencido);
+}
+
+@media (max-width: 800px) {
+  .mapa {
+    grid-template-columns: 1fr;
+  }
+
+  app-desenho {
+    position: static;
+  }
+}

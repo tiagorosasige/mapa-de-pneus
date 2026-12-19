@@ -1,0 +1,26 @@
+@if (medindo) {
+  <app-medir />
+} @else if (retornando) {
+  <app-retorno />
+} @else if (aberto(); as carro) {
+  <app-mapa [carro]="carro" (voltar)="fechar()" />
+} @else {
+  <div class="abertura">
+    <h1>Carros</h1>
+    <a class="medir" href="/Medir">Medir um carro</a>
+  </div>
+
+  @if (carregando()) {
+    <p role="status">Carregando...</p>
+  } @else if (falhou()) {
+    <p role="alert">Não deu para buscar os carros. Recarregue a página.</p>
+  } @else if (carros().length === 0) {
+    <p>Nenhum carro medido.</p>
+  }
+
+  <ul>
+    @for (carro of carros(); track carro.placa) {
+      <li><app-carro [carro]="carro" (abrir)="aberto.set(carro)" /></li>
+    }
+  </ul>
+}

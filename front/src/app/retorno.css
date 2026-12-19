@@ -1,0 +1,124 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.tempo {
+  margin-top: 1.5rem;
+}
+
+/* A linha do tempo: um traço à esquerda, com um marco em cada período. */
+.tempo > li {
+  position: relative;
+  padding: 0 0 1rem 1.75rem;
+  border-left: 3px solid var(--borracha);
+}
+
+.tempo > li::before {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: -11px;
+  width: 19px;
+  height: 19px;
+  background: #fff;
+  border: 5px solid var(--borracha);
+  border-radius: 50%;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+small {
+  font-size: 1rem;
+}
+
+.cartao {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--borracha);
+  border-radius: 6px;
+}
+
+.cartao.vencido {
+  border-color: var(--vencido);
+}
+
+.cartao.avisado {
+  background: #eef0f2;
+}
+
+.topo-do-cartao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.placa {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+p {
+  margin: 0;
+}
+
+.pneus {
+  font-size: 1.25rem;
+}
+
+.situacao {
+  font-weight: 600;
+}
+
+.vencido .situacao {
+  color: var(--vencido);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+a {
+  padding: 0.6rem 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--borracha);
+  border-radius: 4px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin: 0;
+  font-weight: 800;
+}
+
+input {
+  width: 1.4rem;
+  height: 1.4rem;
+}

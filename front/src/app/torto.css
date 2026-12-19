@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  border: 2px solid var(--borracha);
+  border-radius: 6px;
+}
+
+svg {
+  flex: none;
+  width: 128px;
+}
+
+path {
+  fill: var(--borracha);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+li p {
+  margin: 0;
+}

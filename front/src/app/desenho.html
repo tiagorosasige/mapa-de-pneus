@@ -1,0 +1,50 @@
+<svg
+  viewBox="0 0 360 438"
+  role="group"
+  [attr.aria-label]="'Pneus do carro ' + carro().placa"
+  [class.com-destaque]="destacado()"
+>
+  <!-- Carroceria, frente para cima -->
+  <g class="carroceria" aria-hidden="true">
+    <rect x="126" y="30" width="108" height="338" rx="42" />
+    <path d="M138 124 Q180 104 222 124 L214 156 H146 Z" />
+    <path d="M146 238 H214 L220 262 Q180 272 140 262 Z" />
+    <path d="M146 44 Q180 34 214 44" />
+  </g>
+
+  @for (pneu of pneus(); track pneu.posicao) {
+    <g
+      [attr.class]="'pneu ' + pneu.estado + (destacado() === pneu.posicao ? ' destacado' : '')"
+      (mouseenter)="apontar.emit(pneu.posicao)"
+      (mouseleave)="apontar.emit(null)"
+    >
+      @if (pneu.posicao === 'estepe') {
+        <circle class="borracha" cx="180" cy="320" r="30" />
+        <circle class="aro" cx="180" cy="320" r="11" />
+      } @else {
+        <rect class="borracha" [attr.x]="pneu.x" [attr.y]="pneu.y" width="34" height="74" rx="9" />
+        <path
+          class="sulcos"
+          [attr.d]="'M' + (pneu.x + 11) + ' ' + (pneu.y + 8) + 'v58 M' + (pneu.x + 23) + ' ' + (pneu.y + 8) + 'v58'"
+        />
+      }
+      @if (destacado() === pneu.posicao) {
+        <rect
+          class="alvo"
+          [attr.x]="pneu.posicao === 'estepe' ? 142 : pneu.x - 8"
+          [attr.y]="pneu.posicao === 'estepe' ? 282 : pneu.y - 8"
+          [attr.width]="pneu.posicao === 'estepe' ? 76 : 50"
+          [attr.height]="pneu.posicao === 'estepe' ? 76 : 90"
+          rx="10"
+        />
+      }
+      <text [attr.text-anchor]="pneu.ancora">
+        <tspan class="posicao" [attr.x]="pneu.textoX" [attr.y]="pneu.textoY - 16">{{ pneu.nome }}</tspan>
+        <tspan class="mm" [attr.x]="pneu.textoX" [attr.y]="pneu.textoY + 14">{{ pneu.mm }}</tspan>
+        <tspan class="estado" [attr.x]="pneu.textoX" [attr.y]="pneu.textoY + 33">
+          {{ nomeEstado[pneu.estado] }}
+        </tspan>
+      </text>
+    </g>
+  }
+</svg>
