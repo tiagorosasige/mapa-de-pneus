@@ -10,8 +10,8 @@ namespace App.Models
     /// </summary>
     public static class DadosDeExemplo
     {
-        public static bool Ligados(IWebHostEnvironment ambiente) =>
-            ambiente.IsDevelopment() && Environment.GetEnvironmentVariable("DADOS_DE_EXEMPLO") == "1";
+        public static bool Ligados(IWebHostEnvironment ambiente, IConfiguration configuracao) =>
+            ambiente.IsDevelopment() && configuracao["DADOS_DE_EXEMPLO"] == "1";
 
         /// <summary>
         /// Dias entre as visitas do EXM-0A03 para os dianteiros vencerem perto do dia 15 do mês que vem,

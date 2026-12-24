@@ -25,7 +25,7 @@ namespace App.Models
             if (Km is < 1 or > 9999999) return "Informe a quilometragem.";
 
             // O id vem da tela: só vale se existir no cadastro.
-            var noCadastro = Regex.IsMatch(pessoaId, "^([0-9a-fA-F]{24}|exemplo-[0-9]+)$")
+            var noCadastro = Regex.IsMatch(pessoaId, @"^([0-9a-fA-F]{24}|exemplo-[0-9]{1,3})\z")
                              && armazem.Clientes(new[] { pessoaId }).ContainsKey(pessoaId);
             if (!noCadastro) return "Escolha o cliente no cadastro.";
 
@@ -34,7 +34,7 @@ namespace App.Models
                 return "Faltam medidas de pneu.";
 
             var placa = $"{letras[..3]}-{letras[3..]}";
-            var anterior = armazem.Visitas().Where(v => v.Placa == placa).OrderBy(v => v.Numero).LastOrDefault();
+            var anterior = armazem.Ultima(placa);
 
             if (anterior != null && Km < anterior.Km)
                 return $"A quilometragem é menor que a anterior ({anterior.Km} km).";
@@ -50,7 +50,7 @@ namespace App.Models
                 Km = Km,
                 Pneus = Posicoes.ToDictionary(p => p, p => Pneus[p]),
                 Dot = (Dot ?? new())
-                    .Where(d => Posicoes.Contains(d.Key) && Regex.IsMatch(d.Value ?? "", "^[0-9]{4}$"))
+                    .Where(d => Posicoes.Contains(d.Key) && Regex.IsMatch(d.Value ?? "", @"^[0-9]{4}\z"))
                     .ToDictionary(d => d.Key, d => d.Value)
             });
 

@@ -26,6 +26,8 @@ namespace App.Models
         /// <summary>Bancos que já têm o índice: cada licença tem o seu.</summary>
         private static readonly ConcurrentDictionary<string, bool> indicesCriados = new();
 
+        private const int MaximoDeClientesNaBusca = 10;
+
         private readonly DBAccess _db;
 
         public ArmazemNoBanco(DBAccess db) => _db = db;
@@ -33,11 +35,42 @@ namespace App.Models
         private IMongoCollection<VisitaSalva> Medicoes => _db.GetCollection<VisitaSalva>("MapaDePneusMedicoes");
         private IMongoCollection<AvisoSalvo> Avisos => _db.GetCollection<AvisoSalvo>("MapaDePneusAvisos");
 
-        public IReadOnlyList<VisitaSalva> Visitas() => Medicoes.Find(_ => true).ToList();
+        // O agrupamento roda no banco e devolve uma linha por placa, já no limite pedido.
+        public IReadOnlyList<PlacaMedida> PlacasRecentes(int maximo) =>
+            Medicoes.Aggregate()
+                .Group(v => v.Placa, grupo => new
+                {
+                    Placa = grupo.Key,
+                    Ultimo = grupo.Max(v => v.Numero),
+                    GravadaEm = grupo.Max(v => v.GravadaEm)
+                })
+                .SortByDescending(p => p.GravadaEm)
+                .Limit(maximo)
+                .ToList()
+                .Select(p => new PlacaMedida(p.Placa, p.Ultimo))
+                .ToArray();
+
+        // Uma consulta só para todas as placas. O número da medição é sequencial por placa,
+        // então as últimas de cada uma são as de número maior que (último - porPlaca).
+        public IReadOnlyList<VisitaSalva> UltimasVisitas(IReadOnlyCollection<PlacaMedida> placas, int porPlaca)
+        {
+            if (placas.Count == 0) return Array.Empty<VisitaSalva>();
+
+            var filtro = Builders<VisitaSalva>.Filter;
+            return Medicoes
+                .Find(filtro.Or(placas.Select(p => filtro.And(
+                    filtro.Eq(v => v.Placa, p.Placa),
+                    filtro.Gt(v => v.Numero, p.Ultimo - porPlaca)))))
+                .Limit(placas.Count * porPlaca)
+                .ToList();
+        }
+
+        public VisitaSalva? Ultima(string placa) =>
+            Medicoes.Find(v => v.Placa == placa).SortByDescending(v => v.Numero).Limit(1).FirstOrDefault();
 
         public bool Inserir(VisitaSalva visita)
         {
-            var banco = string.Join(",", Medicoes.Database.Client.Settings.Servers) + "/" + _db.GetDatabaseName();
+            var banco = _db.GetDatabaseName();
             if (!indicesCriados.ContainsKey(banco))
             {
                 Medicoes.Indexes.CreateOne(new CreateIndexModel<VisitaSalva>(
@@ -59,13 +92,12 @@ namespace App.Models
 
         public IReadOnlyList<ClienteErp> BuscarClientes(string busca)
         {
-            // O texto digitado é procurado como está, sem valer como expressão regular.
-            var nome = new BsonRegularExpression(Regex.Escape(busca), "i");
+            // O BuscaTexto limita o tamanho do texto digitado e não o deixa valer como expressão regular.
             var filtro = Builders<DtoPessoa>.Filter;
 
             return Ler(filtro.And(
                 filtro.Eq(p => p.Cliente, true),
-                filtro.Or(filtro.Regex(p => p.NomeFantasia, nome), filtro.Regex(p => p.RazaoSocial, nome))), 10);
+                BuscaTexto.Filtro<DtoPessoa>(busca, p => p.NomeFantasia, p => p.RazaoSocial)), MaximoDeClientesNaBusca);
         }
 
         public IReadOnlyDictionary<string, ClienteErp> Clientes(IReadOnlyCollection<string> ids) =>
@@ -100,7 +132,16 @@ namespace App.Models
             return digitos.Length is 10 or 11 ? digitos : null;
         }
 
-        public ISet<string> Avisados() => Avisos.Find(_ => true).ToList().Select(a => a.Id).ToHashSet();
+        public ISet<string> Avisados(IReadOnlyCollection<string> visitaIds)
+        {
+            if (visitaIds.Count == 0) return new HashSet<string>();
+
+            return Avisos.Find(Builders<AvisoSalvo>.Filter.In(a => a.Id, visitaIds))
+                .Project(a => a.Id)
+                .Limit(visitaIds.Count)
+                .ToList()
+                .ToHashSet();
+        }
 
         public void MarcarAviso(string visitaId, bool avisado)
         {

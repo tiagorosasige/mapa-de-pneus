@@ -58,6 +58,14 @@ class ArmazemDeTeste : IArmazem
 
     public IReadOnlyList<VisitaSalva> Visitas() => visitas.ToArray();
 
+    public IReadOnlyList<PlacaMedida> PlacasRecentes(int maximo) =>
+        visitas.GroupBy(v => v.Placa).Take(maximo).Select(g => new PlacaMedida(g.Key, g.Max(v => v.Numero))).ToArray();
+
+    public IReadOnlyList<VisitaSalva> UltimasVisitas(IReadOnlyCollection<PlacaMedida> placas, int porPlaca) =>
+        visitas.Where(v => placas.Any(p => p.Placa == v.Placa && v.Numero > p.Ultimo - porPlaca)).ToArray();
+
+    public VisitaSalva? Ultima(string placa) => visitas.Where(v => v.Placa == placa).MaxBy(v => v.Numero);
+
     public bool Inserir(VisitaSalva visita)
     {
         visitas.Add(visita);
@@ -71,7 +79,7 @@ class ArmazemDeTeste : IArmazem
             ? new Dictionary<string, ClienteErp> { [cliente.Id] = cliente }
             : new Dictionary<string, ClienteErp>();
 
-    public ISet<string> Avisados() => new HashSet<string>();
+    public ISet<string> Avisados(IReadOnlyCollection<string> visitaIds) => new HashSet<string>();
 
     public void MarcarAviso(string visitaId, bool avisado) { }
 }

@@ -35,9 +35,28 @@ namespace App.Models
             cadastro.Add(new ClienteErp("exemplo-8", "Sofia Exemplo", null));
         }
 
-        public IReadOnlyList<VisitaSalva> Visitas()
+        public IReadOnlyList<PlacaMedida> PlacasRecentes(int maximo)
         {
-            lock (trava) return visitas.ToArray();
+            lock (trava)
+                return visitas.GroupBy(v => v.Placa)
+                    .OrderByDescending(grupo => grupo.Max(v => v.GravadaEm))
+                    .Take(maximo)
+                    .Select(grupo => new PlacaMedida(grupo.Key, grupo.Max(v => v.Numero)))
+                    .ToArray();
+        }
+
+        public IReadOnlyList<VisitaSalva> UltimasVisitas(IReadOnlyCollection<PlacaMedida> placas, int porPlaca)
+        {
+            var ultimos = placas.ToDictionary(p => p.Placa, p => p.Ultimo);
+            lock (trava)
+                return visitas
+                    .Where(v => ultimos.TryGetValue(v.Placa, out var ultimo) && v.Numero > ultimo - porPlaca)
+                    .ToArray();
+        }
+
+        public VisitaSalva? Ultima(string placa)
+        {
+            lock (trava) return visitas.Where(v => v.Placa == placa).OrderBy(v => v.Numero).LastOrDefault();
         }
 
         public bool Inserir(VisitaSalva visita)
@@ -56,9 +75,9 @@ namespace App.Models
         public IReadOnlyDictionary<string, ClienteErp> Clientes(IReadOnlyCollection<string> ids) =>
             cadastro.Where(c => ids.Contains(c.Id)).ToDictionary(c => c.Id);
 
-        public ISet<string> Avisados()
+        public ISet<string> Avisados(IReadOnlyCollection<string> visitaIds)
         {
-            lock (trava) return avisados.ToHashSet();
+            lock (trava) return avisados.Intersect(visitaIds).ToHashSet();
         }
 
         public void MarcarAviso(string visitaId, bool avisado)

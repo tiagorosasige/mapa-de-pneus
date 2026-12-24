@@ -1,7 +1,7 @@
 ﻿using App.Models;
-using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 
 namespace App.Controllers
 {
@@ -61,16 +61,12 @@ namespace App.Controllers
                 : Armazem.Para(HttpContext, ambiente).BuscarClientes(texto));
         }
 
-        // Os dois envios conferem o token no PedidoLegitimo, que libera só o modo de exemplo.
+        // Os dois envios levam o código antifalsificação da página, conferido pela proteção do app inteiro.
         [HttpPost("/api/medicoes")]
-        [IgnoreAntiforgeryToken]
-        public async Task<IActionResult> GravarMedicao(
+        public IActionResult GravarMedicao(
             [FromBody] MedicaoRecebida medicao,
-            [FromServices] IWebHostEnvironment ambiente,
-            [FromServices] IAntiforgery antifalsificacao)
+            [FromServices] IWebHostEnvironment ambiente)
         {
-            if (!await PedidoLegitimo(ambiente, antifalsificacao)) return BadRequest();
-
             var erro = medicao.Gravar(Armazem.Para(HttpContext, ambiente));
             return erro == null ? NoContent() : BadRequest(new { erro });
         }
@@ -80,8 +76,8 @@ namespace App.Controllers
         {
             var armazem = Armazem.Para(HttpContext, ambiente);
             var carros = armazem.Carros();
-            var avisados = armazem.Avisados();
             var visitas = carros.ToDictionary(c => c.Placa, c => c.VisitaId);
+            var avisados = armazem.Avisados(visitas.Values);
             var itens = carros
                 .Select(carro => ListaDeRetorno.Montar(carro, Relogio.Hoje))
                 .OfType<ItemDeRetorno>()
@@ -94,27 +90,21 @@ namespace App.Controllers
         public record Aviso(bool Avisado);
 
         [HttpPost("/api/retorno/{placa}/aviso")]
-        [IgnoreAntiforgeryToken]
-        public async Task<IActionResult> MarcarAviso(
+        public IActionResult MarcarAviso(
             string placa,
             [FromBody] Aviso aviso,
-            [FromServices] IWebHostEnvironment ambiente,
-            [FromServices] IAntiforgery antifalsificacao)
+            [FromServices] IWebHostEnvironment ambiente)
         {
-            if (!await PedidoLegitimo(ambiente, antifalsificacao)) return BadRequest();
+            // A placa vem do endereço: só segue no formato em que o app a grava (ABC-1D23).
+            if (!Regex.IsMatch(placa ?? "", @"^[A-Z0-9]{3}-[A-Z0-9]{4}\z")) return NotFound();
 
             var armazem = Armazem.Para(HttpContext, ambiente);
-            var carro = armazem.Carros().FirstOrDefault(c => c.Placa == placa);
-            if (carro == null) return NotFound();
+            var ultima = armazem.Ultima(placa!);
+            if (ultima == null) return NotFound();
 
-            armazem.MarcarAviso(carro.VisitaId, aviso.Avisado);
+            armazem.MarcarAviso(ultima.Id, aviso.Avisado);
             return NoContent();
         }
-
-        // O modo de exemplo salva na prévia do VS Code, sem cookie, e só mexe na memória.
-        // Fora dele se grava no banco, e o token antifalsificação é obrigatório.
-        private async Task<bool> PedidoLegitimo(IWebHostEnvironment ambiente, IAntiforgery antifalsificacao) =>
-            DadosDeExemplo.Ligados(ambiente) || await antifalsificacao.IsRequestValidAsync(HttpContext);
 
         public IActionResult Privacy()
         {

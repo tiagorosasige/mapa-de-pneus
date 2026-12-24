@@ -28,6 +28,11 @@ builder.Services.AddControllersWithViews(opcoes =>
     opcoes.ModelBinderProviders.Insert(0, new NumeroBrasileiroBinderProvider());
 });
 
+// No modo de exemplo a página abre embutida na prévia do VS Code, que não manda cookie, e tudo fica na memória:
+// só ali o envio é aceito sem o código antifalsificação. Fora dele vale a proteção acima, sem exceção.
+if (builder.Environment.IsDevelopment() && builder.Configuration["DADOS_DE_EXEMPLO"] == "1")
+    builder.Services.AddSingleton<Microsoft.AspNetCore.Antiforgery.IAntiforgery, App.Models.AntifalsificacaoDeExemplo>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -50,8 +55,8 @@ app.UseStaticFiles();
 if (!(app.Environment.IsDevelopment() && app.Configuration["DADOS_DE_EXEMPLO"] == "1"))
     app.UseMiddleware<LicencaMiddleware>();
 
-// No modo de exemplo nÃ£o hÃ¡ sessÃ£o para conferir: a conferÃªncia que o site.js faz antes de enviar um formulÃ¡rio
-// responde que estÃ¡ tudo certo. Fora desse modo, quem responde Ã© o LicencaController.
+// No modo de exemplo não há sessão para conferir: a conferência que o site.js faz antes de enviar um formulário
+// responde que está tudo certo. Fora desse modo, quem responde é o LicencaController.
 if (app.Environment.IsDevelopment() && app.Configuration["DADOS_DE_EXEMPLO"] == "1")
     app.Use((contexto, proximo) =>
     {

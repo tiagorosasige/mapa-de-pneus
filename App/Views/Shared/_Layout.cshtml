@@ -25,7 +25,8 @@
 <body data-sessao="@Url.Content("~/Licenca/Sessao")">
     @*Token para salvar no banco. No modo de exemplo não vai: a prévia do VS Code não manda cookie.*@
     @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Ambiente
-    @if (!App.Models.DadosDeExemplo.Ligados(Ambiente))
+    @inject Microsoft.Extensions.Configuration.IConfiguration Configuracao
+    @if (!App.Models.DadosDeExemplo.Ligados(Ambiente, Configuracao))
     {
         @Html.AntiForgeryToken()
     }
