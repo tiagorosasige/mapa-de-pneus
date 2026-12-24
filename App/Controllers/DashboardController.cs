@@ -61,7 +61,9 @@ namespace App.Controllers
                 : Armazem.Para(HttpContext, ambiente).BuscarClientes(texto));
         }
 
+        // Os dois envios conferem o token no PedidoLegitimo, que libera só o modo de exemplo.
         [HttpPost("/api/medicoes")]
+        [IgnoreAntiforgeryToken]
         public async Task<IActionResult> GravarMedicao(
             [FromBody] MedicaoRecebida medicao,
             [FromServices] IWebHostEnvironment ambiente,
@@ -92,6 +94,7 @@ namespace App.Controllers
         public record Aviso(bool Avisado);
 
         [HttpPost("/api/retorno/{placa}/aviso")]
+        [IgnoreAntiforgeryToken]
         public async Task<IActionResult> MarcarAviso(
             string placa,
             [FromBody] Aviso aviso,

@@ -1,3 +1,4 @@
+/* CSS do app. Carrega por último, então vale sobre o Bootstrap e sobre o layout. */
 html {
   font-size: 14px;
 }

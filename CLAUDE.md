@@ -2,15 +2,15 @@
 
 App para loja de pneus: o balconista mede o sulco de cada pneu, e o app desenha o desgaste e diz quando o cliente precisa trocar.
 
-- `App/`: ASP.NET (.NET 6) MVC, com o modelo de telas do Venda ERP.
+- `App/`: ASP.NET (.NET 8) MVC, com o modelo de telas do Venda ERP.
 - `front/`: projeto Angular novo.
 
 ## Limites
 
 - Trabalhe só dentro desta pasta (`mapa-de-pneus`).
-- Não altere nada em `App/VendaERP.Core/`.
-- Em `App/Program.cs`, não altere as linhas de `DBSettings` e `DBAccess`.
-- Não abra o `appsettings.json`.
+- Não altere nada em `App/VendaERP.Core/` (inclui `Security/`) nem o arquivo `App/GlobalData.cs`.
+- Em `App/Program.cs`, não altere as linhas de `DBSettings`, `ConexoesPorLicenca`, `DBAccess` e `LicencaMiddleware`.
+- Não abra o `appsettings.Local.json`.
 - Não instale pacotes nem baixe programas.
 
 ## Como mudar arquivos

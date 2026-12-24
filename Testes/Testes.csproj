@@ -3,7 +3,7 @@
   <!-- Testes sem banco e sem pacotes novos: um programa de console que sai com erro se algo falhar. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -15,7 +15,7 @@
   <ItemGroup>
     <!-- Segue a configuração do build: Debug ou Release. -->
     <Reference Include="MongoDB.Bson">
-      <HintPath>..\App\bin\$(Configuration)\net6.0\MongoDB.Bson.dll</HintPath>
+      <HintPath>..\App\bin\$(Configuration)\net8.0\MongoDB.Bson.dll</HintPath>
     </Reference>
   </ItemGroup>
 

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using MongoDB.Bson;
@@ -22,7 +23,8 @@ namespace App.Models
     /// </summary>
     public class ArmazemNoBanco : IArmazem
     {
-        private static bool indiceCriado;
+        /// <summary>Bancos que já têm o índice: cada licença tem o seu.</summary>
+        private static readonly ConcurrentDictionary<string, bool> indicesCriados = new();
 
         private readonly DBAccess _db;
 
@@ -35,12 +37,13 @@ namespace App.Models
 
         public bool Inserir(VisitaSalva visita)
         {
-            if (!indiceCriado)
+            var banco = string.Join(",", Medicoes.Database.Client.Settings.Servers) + "/" + _db.GetDatabaseName();
+            if (!indicesCriados.ContainsKey(banco))
             {
                 Medicoes.Indexes.CreateOne(new CreateIndexModel<VisitaSalva>(
                     Builders<VisitaSalva>.IndexKeys.Ascending(v => v.Placa).Ascending(v => v.Numero),
                     new CreateIndexOptions { Unique = true }));
-                indiceCriado = true;
+                indicesCriados[banco] = true;
             }
 
             try
